@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🪐 O'zbek AI - Premium Rasm Generator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Ambient Background Neural Grid -->
+    <div class="ambient-glow bg-purple"></div>
+    <div class="ambient-glow bg-blue"></div>
+    <div id="particles-js"></div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="app-container">
+        
+        <!-- ================= AUTH SECTION ================= -->
+        <section id="auth-section" class="auth-card glass-panel active">
+            <div class="auth-header">
+                <div class="logo">
+                    <i class="fa-solid fa-planet-ringed fa-spin-slow"></i>
+                    <span>O'zbek AI</span>
+                </div>
+                <h2>Kelajak Tasavvurini Yarating</h2>
+                <p>O'zbek tilida yozing, AI uni 8K formatdagi rasmga aylantiradi</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button id="tab-login" class="tab-btn active">Kirish</button>
+                <button id="tab-register" class="tab-btn">Ro'yxatdan o'tish</button>
+            </div>
+
+            <form id="auth-form" class="auth-form">
+                <div class="input-group">
+                    <label for="username"><i class="fa-solid fa-user"></i> Foydalanuvchi nomi</label>
+                    <input type="text" id="username" placeholder="Foydalanuvchi nomini kiriting" required autocomplete="username">
+                </div>
+                <div class="input-group">
+                    <label for="password"><i class="fa-solid fa-lock"></i> Parol</label>
+                    <input type="password" id="password" placeholder="Parolingizni kiriting" required autocomplete="current-password">
+                </div>
+                <button type="submit" id="btn-auth-submit" class="btn btn-primary btn-glow w-full">
+                    <span>Kirish <i class="fa-solid fa-arrow-right-to-bracket"></i></span>
+                </button>
+            </form>
+            <div id="auth-error" class="error-msg hide"></div>
+        </section>
+
+        <!-- ================= MAIN DASHBOARD SECTION ================= -->
+        <section id="dashboard-section" class="dashboard-wrapper hide">
+            <!-- Left Sidebar Menu (Canva / Midjourney style) -->
+            <aside class="sidebar glass-panel">
+                <div class="sidebar-brand">
+                    <span class="logo-icon">🪐</span>
+                    <span class="logo-text">O'zbek AI</span>
+                </div>
+                
+                <div class="sidebar-user">
+                    <div class="user-avatar-wrapper">
+                        <div class="avatar-glow"></div>
+                        <i class="fa-solid fa-user-astronaut"></i>
+                    </div>
+                    <div class="user-details">
+                        <span id="profile-username" class="user-name">foydalanuvchi</span>
+                        <div class="balance-badge">
+                            <span class="coin-icon">🪙</span>
+                            <span id="user-coins">3</span> Coin
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="sidebar-menu">
+                    <button class="menu-item active" data-tab="workspace">
+                        <i class="fa-solid fa-palette"></i> <span>Ijodxona</span>
+                    </button>
+                    <button class="menu-item" data-tab="gallery">
+                        <i class="fa-solid fa-images"></i> <span>Galereya</span>
+                    </button>
+                    <button class="menu-item" data-tab="history">
+                        <i class="fa-solid fa-history"></i> <span>Mening tarixim</span>
+                    </button>
+                    <button class="menu-item" data-tab="shop">
+                        <i class="fa-solid fa-coins"></i> <span>Coin Do'koni</span>
+                    </button>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <button id="btn-logout" class="btn btn-secondary w-full btn-logout-sidebar">
+                        <i class="fa-solid fa-right-from-bracket"></i> <span>Chiqish</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Scrollable Content Area -->
+            <main class="main-content">
+                
+                <!-- 1. WORKSPACE PANE -->
+                <div id="pane-workspace" class="tab-pane active">
+                    <div class="pane-header">
+                        <h2><i class="fa-solid fa-wand-magic-sparkles text-purple"></i> Sun'iy Intellekt Ijodxonasi</h2>
+                        <p>O'zbek tilida tasvirlang, aqlli tarjimonimiz va SDXL modeli uni 8K san'at darajasiga ko'taradi.</p>
+                    </div>
+                    
+                    <div class="workspace-layout">
+                        <!-- Left Panel: Settings Controls -->
+                        <div class="control-panel glass-panel">
+                            <h3><i class="fa-solid fa-sliders"></i> Sozlamalar</h3>
+                            
+                            <!-- Dynamic Style Card Selectors -->
+                            <div class="settings-group">
+                                <label class="setting-label">🎨 Tasvir Uslublari (Style selection)</label>
+                                <div class="style-selectors">
+                                    <button class="style-btn active" data-style="Realistic 📸">
+                                        <i class="fa-solid fa-camera"></i>
+                                        <span>Realistic 📸</span>
+                                    </button>
+                                    <button class="style-btn" data-style="Cyberpunk 🚀">
+                                        <i class="fa-solid fa-rocket"></i>
+                                        <span>Cyberpunk 🚀</span>
+                                    </button>
+                                    <button class="style-btn" data-style="Anime 🌸">
+                                        <i class="fa-solid fa-leaf"></i>
+                                        <span>Anime 🌸</span>
+                                    </button>
+                                    <button class="style-btn" data-style="Fantasy 🦄">
+                                        <i class="fa-solid fa-wand-magic"></i>
+                                        <span>Fantasy 🦄</span>
+                                    </button>
+                                    <button class="style-btn" data-style="Cinematic 🎬">
+                                        <i class="fa-solid fa-film"></i>
+                                        <span>Cinematic 🎬</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Aspect Ratio selectors -->
+                            <div class="settings-group">
+                                <label class="setting-label">📐 Rasm Formatlari (Aspect Ratio)</label>
+                                <div class="ratio-selectors">
+                                    <button class="ratio-btn active" data-ratio="1:1 (Kvadrat)">
+                                        <div class="ratio-box ratio-1-1"></div>
+                                        <span>1:1 Kvadrat</span>
+                                    </button>
+                                    <button class="ratio-btn" data-ratio="16:9 (Keng ekran)">
+                                        <div class="ratio-box ratio-16-9"></div>
+                                        <span>16:9 Keng</span>
+                                    </button>
+                                    <button class="ratio-btn" data-ratio="9:16 (Tik ekran / Story)">
+                                        <div class="ratio-box ratio-9-16"></div>
+                                        <span>9:16 Story</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Quality Level Radio options -->
+                            <div class="settings-group">
+                                <label class="setting-label">⚡️ Rasm Sifati va Qadamlari</label>
+                                <div class="quality-selectors">
+                                    <label class="quality-option active">
+                                        <input type="radio" name="quality_type" value="normal" checked>
+                                        <div class="quality-card">
+                                            <div class="quality-info">
+                                                <span class="q-title">🏎 Oddiy Sifat</span>
+                                                <span class="q-desc">50 Qadam (Watermark bilan bepul / Boshqa payt 1 Coin)</span>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    <label class="quality-option">
+                                        <input type="radio" name="quality_type" value="hd">
+                                        <div class="quality-card">
+                                            <div class="quality-info">
+                                                <span class="q-title">🏆 Sifatli HD</span>
+                                                <span class="q-desc">100 Qadam - (3 Coin)</span>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    <label class="quality-option">
+                                        <input type="radio" name="quality_type" value="uhd">
+                                        <div class="quality-card">
+                                            <div class="quality-info">
+                                                <span class="q-title">💎 8K Ultra HD</span>
+                                                <span class="q-desc">150 Qadam + Real-ESRGAN (5 Coin)</span>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    <label class="quality-option">
+                                        <input type="radio" name="quality_type" value="max">
+                                        <div class="quality-card">
+                                            <div class="quality-info">
+                                                <span class="q-title">🌌 Maksimal Tiniqlik</span>
+                                                <span class="q-desc">200 Qadam + Real-ESRGAN (10 Coin)</span>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Negative Prompt -->
+                            <div class="settings-group">
+                                <label class="setting-label" for="negative-prompt">🚫 Salbiy Prompt (Rasmda bo'lmasligi kerak)</label>
+                                <textarea id="negative-prompt" placeholder="Rasmda ko'rinishi taqiqlangan narsalar... (Masalan: bad anatomy, deformed, blurry)" class="glass-input"></textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Panel: Canvas & Prompt workspace -->
+                        <div class="canvas-panel glass-panel">
+                            <h3><i class="fa-solid fa-palette"></i> Generatsiya va Matn</h3>
+                            
+                            <!-- Centered Large Prompt Input -->
+                            <div class="prompt-input-wrapper">
+                                <textarea id="prompt-input" class="glass-textarea" placeholder="Bu yerga o'zbek tilida prompt yozing..." required></textarea>
+                                
+                                <!-- Typewriter text placeholders -->
+                                <div class="typewriter-placeholder" id="placeholder-container">
+                                    <span class="typed-text" id="typewriter-text"></span><span class="cursor">|</span>
+                                </div>
+                            </div>
+
+                            <!-- Smart Translation display -->
+                            <div class="translation-wrapper hide" id="translation-box">
+                                <div class="translation-glow"></div>
+                                <div class="translation-header">
+                                    <span><i class="fa-solid fa-language text-blue"></i> Aqlli Tarjima (Real-Time Translation)</span>
+                                    <span class="badge badge-en">ENGLISH PROMPT</span>
+                                </div>
+                                <div class="translation-content" id="translated-prompt-text">
+                                    Translating your prompt dynamically...
+                                </div>
+                            </div>
+
+                            <!-- Prompt Enhancers (Chips) -->
+                            <div class="prompt-builder">
+                                <span class="builder-label"><i class="fa-solid fa-tags"></i> Prompt Kuchaytiruvchilar (Teglar):</span>
+                                <div class="chip-tags">
+                                    <span class="chip" data-tag="hyperrealistic, photorealistic, highly detailed, DSLR camera, professional photography, natural lighting, sharp focus, masterpiece">📸 Fotorealizm</span>
+                                    <span class="chip" data-tag="cyberpunk style, neon lights, highly detailed, futuristic city, cinematic lighting">🚀 Kiberpank</span>
+                                    <span class="chip" data-tag="dramatic lighting, cinematic view, 35mm film, volumetric lighting, masterpiece, detailed textures">🎬 Kino Sifati</span>
+                                    <span class="chip" data-tag="anime style, vibrant colors, detailed, digital painting, anime aesthetic, masterpiece">🌸 Anime</span>
+                                    <span class="chip" data-tag="fantasy painting, magical, mystical environment, oil painting style, highly detailed">🦄 Ertaknamo</span>
+                                    <span class="chip" data-tag="8K resolution, photorealistic, ultra-detailed skin textures, sharp focus, volumetric lighting">💎 8K Sifat</span>
+                                    <span class="chip" data-tag="studio lighting, soft volumetric shadows, clean portrait light">💡 Studiya Chirog'i</span>
+                                </div>
+                            </div>
+
+                            <!-- Magic Create Button -->
+                            <div class="action-wrapper">
+                                <button id="btn-generate" class="btn btn-primary btn-glow btn-large w-full">
+                                    <span><i class="fa-solid fa-wand-magic-sparkles"></i> ✨ Moʻjizani yaratish</span>
+                                </button>
+                            </div>
+
+                            <!-- Generator Viewport Screen -->
+                            <div class="generation-canvas hide" id="generation-canvas">
+                                <div class="canvas-wrapper">
+                                    <!-- Neural Scanner Overlay -->
+                                    <div class="canvas-overlay scanner-line" id="scanner-animation">
+                                        <div class="scanning-beam"></div>
+                                        <div class="scanning-text"><i class="fa-solid fa-circle-nodes fa-spin"></i> Neyron to'r rasmni skanerlamoqda...</div>
+                                    </div>
+                                    <img id="generated-image-preview" src="" alt="AI Generated Image" class="misty-blur">
+                                </div>
+                                
+                                <div class="canvas-actions hide" id="canvas-actions">
+                                    <a href="" id="btn-download-image" download="ai-artwork.jpg" class="btn btn-secondary btn-glow">
+                                        <i class="fa-solid fa-download"></i> Rasmni yuklab olish (Full 8K Sifat)
+                                    </a>
+                                    <button id="btn-reuse-prompt" class="btn btn-secondary">
+                                        <i class="fa-solid fa-arrow-rotate-left"></i> Qayta chizish
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. GALLERY PANE -->
+                <div id="pane-gallery" class="tab-pane">
+                    <div class="pane-header">
+                        <h2><i class="fa-solid fa-images text-blue"></i> Oʻzbekona Fantaziya Galereyasi</h2>
+                        <p>Sun'iy intellekt chizgan eng ajoyib ijod namunalari va promptlar.</p>
+                    </div>
+
+                    <!-- Before/After Slider inside Gallery -->
+                    <div class="slider-section glass-panel">
+                        <div class="slider-container" id="before-after-slider">
+                            <div class="slider-side left-side">
+                                <div class="prompt-preview-box">
+                                    <span class="badge badge-uz">O'ZBEKCHA PROMPT</span>
+                                    <h3>"Kelajakdagi Samarqand shahri, uchar kemalar, neon chiroqlar bilan bezatilgan Registon..."</h3>
+                                    <div class="glowing-connector"></div>
+                                </div>
+                            </div>
+                            <div class="slider-side right-side" style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1964&auto=format&fit=crop');">
+                            </div>
+                            <div class="slider-handle" id="slider-handle">
+                                <div class="handle-button">
+                                    <i class="fa-solid fa-arrows-left-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bento Grid Gallery -->
+                    <div class="bento-grid">
+                        <div class="bento-card card-large-portrait tilt-card" style="background-image: url('/static/assets/chol.png'), url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1976&auto=format&fit=crop');">
+                            <div class="card-overlay">
+                                <span class="badge">Portrait 8K</span>
+                                <p class="card-prompt">"Yuzidagi ajinlari yaqqol koʻringan oʻzbek cholining portreti, milliy doʻppi, quyosh nuri."</p>
+                            </div>
+                        </div>
+                        <div class="bento-card card-wide-cinematic tilt-card" style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1964&auto=format&fit=crop');">
+                            <div class="card-overlay">
+                                <span class="badge">Samarkand Cyberpunk</span>
+                                <p class="card-prompt">"Kelajakdagi Samarqand shahri, uchar kemalar, neon chiroqlar bilan bezatilgan Registon."</p>
+                            </div>
+                        </div>
+                        <div class="bento-card card-medium-landscape tilt-card" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073&auto=format&fit=crop');">
+                            <div class="card-overlay">
+                                <span class="badge">Cinematic Landscape</span>
+                                <p class="card-prompt">"Oʻzbekiston togʻlaridagi sirli sharshara, ertaknamo atmosfera, cinematic yorugʻlik."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. HISTORY PANE -->
+                <div id="pane-history" class="tab-pane">
+                    <div class="pane-header">
+                        <h2><i class="fa-solid fa-history text-purple"></i> Sizning Chizgan Rasmlaringiz</h2>
+                        <p>Hozirgacha chizgan barcha rasmlaringiz arxivi. Galereyadagi rasmlarni ustiga bosib kattalashtirishingiz mumkin.</p>
+                    </div>
+                    
+                    <div class="history-grid" id="history-container">
+                        <!-- Dynamic History list -->
+                        <div class="empty-history">Sizda hali chizilgan rasmlar mavjud emas. Ijodxona bo'limida birinchi rasmingizni chizing!</div>
+                    </div>
+                </div>
+
+                <!-- 4. SHOP PANE -->
+                <div id="pane-shop" class="tab-pane">
+                    <div class="pane-header">
+                        <h2><i class="fa-solid fa-coins text-blue"></i> 🪙 Coin Paketlari</h2>
+                        <p>Yuqori tezlikda generatsiya qilish va 8K upscaling xizmatidan foydalanish uchun balansni to'ldiring.</p>
+                    </div>
+                    
+                    <div class="shop-grid">
+                        <div class="shop-card glass-panel">
+                            <h3>🪙 200 Coin</h3>
+                            <p class="price">20 000 so'm</p>
+                            <ul class="shop-features">
+                                <li><i class="fa-solid fa-circle-check text-purple"></i> 200 ta oddiy rasm</li>
+                                <li><i class="fa-solid fa-circle-check text-purple"></i> 66 ta yuqori HD rasm</li>
+                                <li><i class="fa-solid fa-circle-check text-purple"></i> Suv belgisisiz (Watermark-siz)</li>
+                            </ul>
+                            <button class="btn btn-primary w-full btn-buy" data-pack="pack_1">Satib olish</button>
+                        </div>
+                        <div class="shop-card glass-panel popular">
+                            <div class="popular-badge">ENG KO'P SOTILGAN</div>
+                            <h3>🪙 600 Coin</h3>
+                            <p class="price">50 000 so'm</p>
+                            <ul class="shop-features">
+                                <li><i class="fa-solid fa-circle-check text-purple"></i> 600 ta oddiy rasm</li>
+                                <li><i class="fa-solid fa-circle-check text-purple"></i> 200 ta yuqori HD rasm</li>
+                                <li><i class="fa-solid fa-circle-check text-purple"></i> 120 ta 8K Ultra HD rasm</li>
+                            </ul>
+                            <button class="btn btn-primary w-full btn-buy btn-glow" data-pack="pack_2">Satib olish</button>
+                        </div>
+                        <div class="shop-card glass-panel">
+                            <h3>🪙 1500 Coin</h3>
+                            <p class="price">100 000 so'm</p>
+                            <ul class="shop-features">
+                                <li><i class="fa-solid fa-circle-check text-purple"></i> 1500 ta oddiy rasm</li>
+                                <li><i class="fa-solid fa-circle-check text-purple"></i> 500 ta yuqori HD rasm</li>
+                                <li><i class="fa-solid fa-circle-check text-purple"></i> 300 ta 8K Ultra HD rasm</li>
+                            </ul>
+                            <button class="btn btn-primary w-full btn-buy" data-pack="pack_3">Satib olish</button>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </section>
+        
+    </div>
+
+    <!-- Payment Modals -->
+    <div class="modal-overlay hide" id="payment-modal">
+        <div class="modal glass-panel">
+            <button class="modal-close" id="btn-close-modal"><i class="fa-solid fa-times"></i></button>
+            <h2>To'lov Tizimini Tanlang</h2>
+            <p>Coin paketini sotib olish uchun to'lov turini tanlang:</p>
+            <div class="payment-buttons">
+                <a href="" id="link-pay-click" target="_blank" class="btn-payment btn-click">
+                    <img src="https://avatars.githubusercontent.com/u/17855364?s=200&v=4" alt="Click" width="30"> Click orqali to'lash
+                </a>
+                <a href="" id="link-pay-payme" target="_blank" class="btn-payment btn-payme">
+                    <img src="https://cdn.payme.uz/logo/payme_color.svg" alt="Payme" width="50"> Payme orqali to'lash
+                </a>
+            </div>
+            <p class="modal-footer-note">To'lov yakunlangandan so'ng coinlar balansingizga avtomatik tarzda qo'shiladi.</p>
+        </div>
+    </div>
+
+    <!-- Image Lightbox Modal -->
+    <div class="modal-overlay hide" id="lightbox-modal">
+        <div class="modal glass-panel lightbox-modal">
+            <button class="modal-close" id="btn-close-lightbox"><i class="fa-solid fa-times"></i></button>
+            <div class="lightbox-content">
+                <img id="lightbox-image" src="" alt="Full size AI Artwork">
+            </div>
+            <div class="lightbox-meta">
+                <p id="lightbox-prompt"></p>
+                <div class="lightbox-buttons">
+                    <a href="" id="btn-download-lightbox" download="ai-artwork.jpg" class="btn btn-primary btn-glow">
+                        <i class="fa-solid fa-download"></i> Yuklab olish
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

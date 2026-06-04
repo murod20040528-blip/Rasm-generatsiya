@@ -1,0 +1,32 @@
+# 🪐 Git Ignore configurations for O'zbek AI
+
+# Environment Secrets
+.env
+
+# Database & SQLite files
+*.db
+*.db-journal
+database.db
+
+# Output artifacts & generated media
+outputs/
+static/outputs/*.jpg
+static/outputs/*.png
+
+# Python compilation files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Large model weight weights
+weights/
+RealESRGAN_x4.pth
+*.pth
+*.bin
+*.safetensors

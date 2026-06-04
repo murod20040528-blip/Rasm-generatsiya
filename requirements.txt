@@ -1,0 +1,15 @@
+aiogram==3.13.1
+fastapi==0.115.0
+uvicorn==0.30.6
+redis==5.0.8
+sqlalchemy==2.0.35
+python-dotenv==1.0.1
+pillow
+diffusers
+transformers
+accelerate
+git+https://github.com/sberbank-ai/Real-ESRGAN.git
+python-multipart
+requests
+deep-translator
+pyTelegramBotAPI
